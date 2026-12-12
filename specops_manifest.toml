@@ -1,0 +1,36 @@
+template_dir = "templates"
+
+[project]
+name = "specops"
+sdk_version = "0.13.1"
+game_root = "input"
+
+# Version 0.0.0.6, media 22D4312F. Every address below belongs to the executable whose hash is
+# pinned in disc-manifest.json.
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp, found by their register save and restore (std r13,152(r3) /
+# ld r13,152(r7)) before the first run.
+setjmp_address = 0x82F2AF20
+longjmp_address = 0x82F2AAE0
+
+# sub_82A46A58 asks Direct3D for the answer to an occlusion query again and again, without a pause,
+# until the GPU has it. The hook in game_fixes.cpp puts a pause at the top of that loop.
+[[entrypoint.midasm_hook]]
+address = 0x82A46A88
+name = "SpecOpsQueryPollPause"
+
+# sub_8267B968 runs the active operations of a level script. The hook in game_fixes.cpp runs before
+# its "is this operation already active?" test (r29 the operation, r9 its flags) and lets the title
+# screen's camera fade start again while it is still running.
+[[entrypoint.midasm_hook]]
+address = 0x8267BBA0
+name = "SpecOpsRestartMenuFade"
+registers = ["r29", "r9"]
+
+# sub_82421EB0 is the rendering thread's main loop. While its command queue is empty it calls
+# Sleep(0) at this address and looks again, which keeps a whole core busy here.
+[[entrypoint.midasm_hook]]
+address = 0x82422154
+name = "SpecOpsRenderQueueEmpty"

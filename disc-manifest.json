@@ -1,0 +1,13 @@
+{
+  "title": "Spec Ops: The Line",
+  "title_id": "54540843",
+  "version": "0.0.0.6",
+  "discs": {
+    "1": {
+      "media_id": "22D4312F",
+      "executables": {
+        "default.xex": "9615cdb648b1c67d8636f5ad4efcd33e6b5fbf808a811da0c3e3e7fe5fac8ec7"
+      }
+    }
+  }
+}
