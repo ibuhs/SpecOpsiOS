@@ -10,7 +10,9 @@ void StartInputScript();  // input_script.cpp
 class SpecOpsApp : public rex::app::TitleApp {
  public:
   SpecOpsApp() : TitleApp("specops", kPPCImageConfig) {
-    specops::PreferSynchronousShaderCompilation();
+    // SPECOPS_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("SPECOPS_BACKGROUND_SHADERS");
+    specops::ConfigureShaders(background ? *background == '1' : specops::kBackgroundByDefault);
   }
 
  protected:

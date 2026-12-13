@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -30,7 +31,7 @@ std::vector<std::string> g_shader_store_seeding;
 class SpecOpsApp final : public rex::app::TitleApp {
  public:
   SpecOpsApp() : TitleApp("specops", kPPCImageConfig) {
-    specops::PreferSynchronousShaderCompilation();
+    specops::ConfigureShaders(background_shaders::Enabled(specops::kBackgroundByDefault));
   }
 
  protected:
